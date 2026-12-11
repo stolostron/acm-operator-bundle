@@ -2,73 +2,84 @@ apiVersion: appstudio.redhat.com/v1alpha1
 kind: Snapshot
 metadata:
   annotations:
-    build.appstudio.openshift.io/repo: https://github.com/stolostron/volsync-addon-controller?rev=76b7215a1f9abb09839804e0c5f8c8d114d30d35
-    build.appstudio.redhat.com/commit_sha: 76b7215a1f9abb09839804e0c5f8c8d114d30d35
+    build.appstudio.openshift.io/repo: https://github.com/stolostron/multiclusterhub-operator?rev=0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
+    build.appstudio.redhat.com/commit_sha: 0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
     build.appstudio.redhat.com/target_branch: release-2.15
     pac.test.appstudio.openshift.io/branch: release-2.15
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "148479549219"
+    pac.test.appstudio.openshift.io/check-run-id: "149534670571"
     pac.test.appstudio.openshift.io/controller-info: '{"name":"default","configmap":"pipelines-as-code","secret":"pipelines-as-code-secret",
       "gRepo": "pipelines-as-code"}'
     pac.test.appstudio.openshift.io/event-type: push
-    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-evmget
+    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-nulahn
     pac.test.appstudio.openshift.io/git-provider: github
     pac.test.appstudio.openshift.io/installation-id: "35324288"
-    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/volsync-addon-controller-acm-215-on-push-zbl77
+    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/multiclusterhub-operator-acm-215-on-push-z92f7
     pac.test.appstudio.openshift.io/max-keep-runs: "3"
     pac.test.appstudio.openshift.io/on-cel-expression: event == "push" && target_branch
       == "release-2.15"
-    pac.test.appstudio.openshift.io/original-prname: volsync-addon-controller-acm-215-on-push
-    pac.test.appstudio.openshift.io/pull-request: "1551"
-    pac.test.appstudio.openshift.io/repo-url: https://github.com/stolostron/volsync-addon-controller
-    pac.test.appstudio.openshift.io/repository: volsync-addon-controller-acm-210
+    pac.test.appstudio.openshift.io/original-prname: multiclusterhub-operator-acm-215-on-push
+    pac.test.appstudio.openshift.io/pull-request: "5303"
+    pac.test.appstudio.openshift.io/repo-url: https://github.com/stolostron/multiclusterhub-operator
+    pac.test.appstudio.openshift.io/repository: multiclusterhub-operator-acm-210
     pac.test.appstudio.openshift.io/scm-reporting-plr-started: "true"
     pac.test.appstudio.openshift.io/secret-created: "true"
     pac.test.appstudio.openshift.io/sender: openshift-merge-bot[bot]
-    pac.test.appstudio.openshift.io/sha: 76b7215a1f9abb09839804e0c5f8c8d114d30d35
+    pac.test.appstudio.openshift.io/sha: 0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
     pac.test.appstudio.openshift.io/sha-title: |-
-      chore(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.45.0 [security] (#1551)
+      Bump ACM 2.15 bundle version to 2.15.11 (#5303)
 
-      Signed-off-by: red-hat-konflux <126015336+red-hat-konflux[bot]@users.noreply.github.com>
-      Co-authored-by: red-hat-konflux[bot] <126015336+red-hat-konflux[bot]@users.noreply.github.com>
-    pac.test.appstudio.openshift.io/sha-url: https://github.com/stolostron/volsync-addon-controller/commit/76b7215a1f9abb09839804e0c5f8c8d114d30d35
+      Aligns the bundle CSV and art.yaml version with the acm-2.15 group
+      in ocp-build-data (being bumped to 2.15.11 in
+      openshift-eng/ocp-build-data#15404).
+
+      - CSV: name/spec.version -> 2.15.11, olm.skipRange -> <2.15.11,
+        OPERATOR_VERSION env -> 2.15.11
+      - art.yaml: version search/replace -> 2.15.11
+      - spec.replaces corrected to advanced-cluster-management.v2.15.10
+        (was stale at v2.15.8; v2.15.9 and v2.15.10 were shipped with the
+        chain continuing from v2.15.8, so declaring v2.15.10 here keeps
+        the release-2.15 channel a single-head graph)
+
+      Signed-off-by: Gus Parvin <gparvin@redhat.com>
+    pac.test.appstudio.openshift.io/sha-url: https://github.com/stolostron/multiclusterhub-operator/commit/0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
     pac.test.appstudio.openshift.io/source-branch: refs/heads/release-2.15
-    pac.test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/volsync-addon-controller
+    pac.test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/multiclusterhub-operator
     pac.test.appstudio.openshift.io/state: completed
     pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: volsync-addon-controller
-    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-31f8803d72def20ff9d43b60816d1514-b68d401abf4a59b1-01"}'
-    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-09T17:18:53Z"}'
-    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-acm-215-release-acm-215-20261209-165943-000":{"lastUpdateTime":"2026-12-09T17:19:40.267825973Z"}}}'
+    pac.test.appstudio.openshift.io/url-repository: multiclusterhub-operator
+    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-58442498f306f6d0b4ebc17bc9204698-eeb5b10a340e11ed-01"}'
+    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-10T21:46:12Z"}'
+    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-acm-215-release-acm-215-20261210-213725-000":{"lastUpdateTime":"2026-12-10T21:46:58.476756908Z"}}}'
     test.appstudio.openshift.io/integration-workflow: push
-    test.appstudio.openshift.io/pipelinerunstarttime: "1796835583000"
+    test.appstudio.openshift.io/pipelinerunstarttime: "1796938645000"
     test.appstudio.openshift.io/pr-status: merged
-    test.appstudio.openshift.io/result-chains-git-commit: 76b7215a1f9abb09839804e0c5f8c8d114d30d35
-    test.appstudio.openshift.io/result-chains-git-url: https://github.com/stolostron/volsync-addon-controller
-    test.appstudio.openshift.io/result-image-digest: sha256:090304b0c0fdd24bda91692bc89dde0a26e6c285943907319c7699c59b013174
-    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/volsync-addon-controller-acm-215:76b7215a1f9abb09839804e0c5f8c8d114d30d35
-    test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/volsync-addon-controller
-    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-acm-215","status":"BuildPLRInProgress","lastUpdateTime":"2026-12-09T17:19:40.267825973Z","details":"Integration
-      test passed with warnings","startTime":"2026-12-09T17:18:53.335597463Z","completionTime":"2026-12-09T17:19:40.267825973Z","testPipelineRunName":"enterprise-contract-acm-215-6p6fq"}]'
-  creationTimestamp: "2026-12-09T17:18:53Z"
+    test.appstudio.openshift.io/result-chains-git-commit: 0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
+    test.appstudio.openshift.io/result-chains-git-url: https://github.com/stolostron/multiclusterhub-operator
+    test.appstudio.openshift.io/result-image-digest: sha256:8453759bddf40ba37582dc0e8dca2acc5eb6f7e8140063374f4b6ddf51e33481
+    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multiclusterhub-operator-acm-215:0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
+    test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/multiclusterhub-operator
+    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-acm-215","status":"BuildPLRInProgress","lastUpdateTime":"2026-12-10T21:46:58.476756908Z","details":"Integration
+      test passed with warnings","startTime":"2026-12-10T21:46:12.445113988Z","completionTime":"2026-12-10T21:46:58.476756908Z","testPipelineRunName":"enterprise-contract-acm-215-9xkt5"}]'
+  creationTimestamp: "2026-12-10T21:46:12Z"
   generation: 1
   labels:
     appstudio.openshift.io/application: release-acm-215
-    appstudio.openshift.io/build-pipelinerun: volsync-addon-controller-acm-215-on-push-zbl77
-    appstudio.openshift.io/component: volsync-addon-controller-acm-215
+    appstudio.openshift.io/build-pipelinerun: multiclusterhub-operator-acm-215-on-push-z92f7
+    appstudio.openshift.io/component: multiclusterhub-operator-acm-215
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "148479549219"
+    pac.test.appstudio.openshift.io/check-run-id: "149534670571"
     pac.test.appstudio.openshift.io/event-type: push
-    pac.test.appstudio.openshift.io/original-prname: volsync-addon-controller-acm-215-on-push
-    pac.test.appstudio.openshift.io/pull-request: "1551"
-    pac.test.appstudio.openshift.io/repository: volsync-addon-controller-acm-210
-    pac.test.appstudio.openshift.io/sha: 76b7215a1f9abb09839804e0c5f8c8d114d30d35
+    pac.test.appstudio.openshift.io/original-prname: multiclusterhub-operator-acm-215-on-push
+    pac.test.appstudio.openshift.io/pull-request: "5303"
+    pac.test.appstudio.openshift.io/repository: multiclusterhub-operator-acm-210
+    pac.test.appstudio.openshift.io/sha: 0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
     pac.test.appstudio.openshift.io/state: completed
     pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: volsync-addon-controller
-    test.appstudio.openshift.io/pipelinerunfinishtime: "1796836726"
+    pac.test.appstudio.openshift.io/url-repository: multiclusterhub-operator
+    test.appstudio.openshift.io/pipelinerunfinishtime: "1796939165"
     test.appstudio.openshift.io/type: component
-  name: release-acm-215-20261209-165943-000
+  name: release-acm-215-20261210-213725-000
   namespace: crt-redhat-acm-tenant
   ownerReferences:
   - apiVersion: appstudio.redhat.com/v1alpha1
@@ -77,92 +88,20 @@ metadata:
     kind: Application
     name: release-acm-215
     uid: 100ebaae-96cc-48d3-9c2d-540e1b991216
-  resourceVersion: "12724944693"
-  uid: 01247787-187e-47b5-a985-8fc6687e4ab9
+  resourceVersion: "12750349147"
+  uid: e1770603-b36a-4d8f-b776-ef299a1679f7
 spec:
   application: release-acm-215
   artifacts: {}
   components:
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/insights-metrics-acm-215@sha256:66393ac23bd9b2c4c2f48ab79a2de254994165aba5990ff776632fdaaca76448
-    name: insights-metrics-acm-215
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-indexer-acm-215@sha256:31136167b472a0f074af4c6aae4d2866debe84ddee8e74d2ce2b7f8dacd306fe
+    name: search-indexer-acm-215
     source:
       git:
         context: ./
         dockerfileUrl: Dockerfile.rhtap
-        revision: 285739e07b642216d63a4db1f2bbb6d075643a91
-        url: https://github.com/stolostron/insights-metrics
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/thanos-receive-controller-acm-215@sha256:062cf947903016653a2ffd9fc6c26948f9c97794a1071d4c018441e5466d3f6b
-    name: thanos-receive-controller-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: b0dc18b55f0c314614f3864d33ddbdd54df19e7d
-        url: https://github.com/stolostron/thanos-receive-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-collector-acm-215@sha256:8130d155e825ef01a10aee3b79665aeb0ed200d7c77257a9ee77bf3b6adeb739
-    name: search-collector-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 71c3f97d174bc05edfd2f29dfeae4cae50442f34
-        url: https://github.com/stolostron/search-collector
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/must-gather-acm-215@sha256:e9f1b671bb4cf3eddec5d44eb54dd12f5570439b82b63aeb216b196af3097051
-    name: must-gather-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: dfa3e7ab5f9ee1865c63c97ee61c7583afa31369
-        url: https://github.com/stolostron/must-gather
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/node-exporter-acm-215@sha256:2baa5951009123d2855ff4da370cf8dbd2ac7836415c17c7a3b70ff803a44efa
-    name: node-exporter-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: 8311638b119c2fb045708ff521f0f5097fc4e489
-        url: https://github.com/stolostron/node-exporter
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/grafana-acm-215@sha256:235e06d4230dca969380f1facdeed4e98b531b2137d793915637021c27a5f48f
-    name: grafana-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: 863ff62162eef585c5f322ace734e5a577d1d5f0
-        url: https://github.com/stolostron/grafana
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-observability-operator-acm-215@sha256:417d13acda06fca581eff84d44f74fe514873318aa6bb01c0ca9649588109492
-    name: multicluster-observability-operator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: operators/multiclusterobservability/Containerfile.operator
-        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
-        url: https://github.com/stolostron/multicluster-observability-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-state-metrics-acm-215@sha256:1a7561473638c7ed39fe7b5bd8607e29a153c92b36c664cfcb954d5febd5a8df
-    name: kube-state-metrics-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: ad2d65d0af2fe91a6f669cd38d0419515e506a10
-        url: https://github.com/stolostron/kube-state-metrics
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/metrics-collector-acm-215@sha256:cd2a9c36656b7ea729081ff7582da04146ce764173d11a943a1932fca1451f15
-    name: metrics-collector-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: collectors/metrics/Containerfile.operator
-        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
-        url: https://github.com/stolostron/multicluster-observability-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/console-acm-215@sha256:8154dbbc3c8b69b72e7c013a5d22da38b814d6a3e8ca664765cf8442d488bbf4
-    name: console-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.acm.konflux
-        revision: 06afadde1ec65c014f158822e9b217702590211e
-        url: https://github.com/stolostron/console
+        revision: 12b0412e262d706d6e861ad66ffce9e15c817436
+        url: https://github.com/stolostron/search-indexer
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-rbac-proxy-acm-215@sha256:8378f3da51f7d13d8761c9a4d3f718ef7570ccba43f1f4fcd819f9fc7129466b
     name: kube-rbac-proxy-acm-215
     source:
@@ -171,14 +110,118 @@ spec:
         dockerfileUrl: Containerfile.operator
         revision: 99b78e0988da8fa7312e44b1c90fe11dd20679f3
         url: https://github.com/stolostron/kube-rbac-proxy
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/memcached-exporter-acm-215@sha256:378187d3bcef4f43d05ca4bd02b72b17491d30a8ff3efba383442be4f792c9ad
-    name: memcached-exporter-acm-215
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/console-acm-215@sha256:8268804b36cb66ca54e78c0b2303a6957b0245bf9c5a7e4052c9c89d2979b824
+    name: console-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.acm.konflux
+        revision: 8feee4d7b06e2d1ba27811e06e905036c5bd8841
+        url: https://github.com/stolostron/console
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-operators-subscription-acm-215@sha256:7ccbad3b5b45601b3c8f8f48b1a3b02fa8e5174565a0bff3e6627654207f7da1
+    name: multicluster-operators-subscription-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 7bf9a06c25b7b602c62da024cdeabf30f7944ca6
+        url: https://github.com/stolostron/multicloud-operators-subscription
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/acm-cli-acm-215@sha256:51c19c51bab949fa56fc5714a9b21832dd9808d4eb2e3b1ae8b6600af4c6fe62
+    name: acm-cli-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 449b244e370cab413885bc8fc622ac438ef88e60
+        url: https://github.com/stolostron/acm-cli
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-acm-215@sha256:7d12d5b01e8d9e20d79f2b9515a203a4687c09352268e1babac4bab04086ba76
+    name: prometheus-acm-215
     source:
       git:
         context: ./
         dockerfileUrl: Containerfile.operator
-        revision: de74e13f6b4f20982ec42d40a85ade4d9f4fc029
-        url: https://github.com/stolostron/memcached_exporter
+        revision: 31270da2b67e41ee875196da45e5b374696f6c7d
+        url: https://github.com/stolostron/prometheus
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-operators-channel-acm-215@sha256:a4fe00de4d1ddf5f90e334d696ef6d4d6a02deafbdccf9b056254dc22994ae01
+    name: multicluster-operators-channel-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 7e85d11ef83a9889d1c4de8ec4c49e86c97b3c2c
+        url: https://github.com/stolostron/multicloud-operators-channel
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-alertmanager-acm-215@sha256:54cc27d2df25baad25ead4c0059a318db4b23e9347792825195fac46bddf5450
+    name: prometheus-alertmanager-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: ceb81088166d6e9ced2404010b21acec6b30b021
+        url: https://github.com/stolostron/prometheus-alertmanager
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-collector-acm-215@sha256:8130d155e825ef01a10aee3b79665aeb0ed200d7c77257a9ee77bf3b6adeb739
+    name: search-collector-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 71c3f97d174bc05edfd2f29dfeae4cae50442f34
+        url: https://github.com/stolostron/search-collector
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/metrics-collector-acm-215@sha256:cd2a9c36656b7ea729081ff7582da04146ce764173d11a943a1932fca1451f15
+    name: metrics-collector-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: collectors/metrics/Containerfile.operator
+        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
+        url: https://github.com/stolostron/multicluster-observability-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/volsync-addon-controller-acm-215@sha256:090304b0c0fdd24bda91692bc89dde0a26e6c285943907319c7699c59b013174
+    name: volsync-addon-controller-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 76b7215a1f9abb09839804e0c5f8c8d114d30d35
+        url: https://github.com/stolostron/volsync-addon-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/grafana-acm-215@sha256:235e06d4230dca969380f1facdeed4e98b531b2137d793915637021c27a5f48f
+    name: grafana-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: 863ff62162eef585c5f322ace734e5a577d1d5f0
+        url: https://github.com/stolostron/grafana
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-operator-acm-215@sha256:515130c31f3fb934e575efff310bc104876e9a5a524bdbcfcb696cc055122297
+    name: prometheus-operator-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: d2e3662782da4761781ed26d659d5a3629ff40df
+        url: https://github.com/stolostron/prometheus-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/node-exporter-acm-215@sha256:2baa5951009123d2855ff4da370cf8dbd2ac7836415c17c7a3b70ff803a44efa
+    name: node-exporter-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: 8311638b119c2fb045708ff521f0f5097fc4e489
+        url: https://github.com/stolostron/node-exporter
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cert-policy-controller-acm-215@sha256:54bbbc5de722ca414d5b791fee887489a14fe36ba6b16a0168db287d691f4549
+    name: cert-policy-controller-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 9a00cd21bb42e742b66a47ea34d84ee4756cfc45
+        url: https://github.com/stolostron/cert-policy-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-propagator-acm-215@sha256:653a79d4088f58a825670228f2b5e00376053143608fdcba66618dc3b5b81371
+    name: governance-policy-propagator-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 5403dc5949ac39ffb008e7adbc338c91e369e5aa
+        url: https://github.com/stolostron/governance-policy-propagator
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/thanos-acm-215@sha256:4ac2040a41d846c1309a50f8f1d327ef1b7eb310e5c8cc5d5bf234fc75501183
     name: thanos-acm-215
     source:
@@ -195,229 +238,6 @@ spec:
         dockerfileUrl: Dockerfile
         revision: 4c525c63b4d8672b2b64d1b97beaf1f5300f3f75
         url: https://github.com/stolostron/multicluster-role-assignment
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-operator-acm-215@sha256:515130c31f3fb934e575efff310bc104876e9a5a524bdbcfcb696cc055122297
-    name: prometheus-operator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: d2e3662782da4761781ed26d659d5a3629ff40df
-        url: https://github.com/stolostron/prometheus-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/submariner-addon-acm-215@sha256:604e3fdb13692887483a3ad4a55c6654936d8b3c56c0df830267921281cbd4d1
-    name: submariner-addon-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.konflux
-        revision: c8f6a12b578b5fea89adf233251a3082998bc034
-        url: https://github.com/stolostron/submariner-addon
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-operators-subscription-acm-215@sha256:7ccbad3b5b45601b3c8f8f48b1a3b02fa8e5174565a0bff3e6627654207f7da1
-    name: multicluster-operators-subscription-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 7bf9a06c25b7b602c62da024cdeabf30f7944ca6
-        url: https://github.com/stolostron/multicloud-operators-subscription
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/endpoint-monitoring-operator-acm-215@sha256:6923aad3d30a795afffe46a95e792b7d312ef07aaafe6444498fb479c52f55c3
-    name: endpoint-monitoring-operator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: operators/endpointmetrics/Containerfile.operator
-        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
-        url: https://github.com/stolostron/multicluster-observability-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-v2-operator-acm-215@sha256:a5192010a137ea56dddf71894b8a277b1708bb4314c289925dda2c50b9b38d27
-    name: search-v2-operator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 37e412e5091013257c6dee486608053194e6c03a
-        url: https://github.com/stolostron/search-v2-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/insights-client-acm-215@sha256:43894bb549f42fd0ae57c87e1b9c78bd39dcbe55f8b7d66c9e31ea98b818ba1b
-    name: insights-client-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 4b6c9f6243293ca82a48bbe42edbb2ed1ed86f46
-        url: https://github.com/stolostron/insights-client
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/observatorium-acm-215@sha256:ef21aa4423c4c005ecded29cd67e5cbd98758492a1127aa5abd1a99b491f6d28
-    name: observatorium-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: 83410862ab7905f2826004bb5051cc6e3f16a7a4
-        url: https://github.com/stolostron/observatorium
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/grafana-dashboard-loader-acm-215@sha256:c529a19603b426d32dbab303d518614c093cd06945c623dd6e6dbad9c521242a
-    name: grafana-dashboard-loader-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: loaders/dashboards/Containerfile.operator
-        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
-        url: https://github.com/stolostron/multicluster-observability-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/acm-cli-acm-215@sha256:51c19c51bab949fa56fc5714a9b21832dd9808d4eb2e3b1ae8b6600af4c6fe62
-    name: acm-cli-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 449b244e370cab413885bc8fc622ac438ef88e60
-        url: https://github.com/stolostron/acm-cli
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicloud-integrations-acm-215@sha256:fb70193e4549af38ef21defcd6d26691f4a95f223b9eedbd7fbf3ed657d7f1ac
-    name: multicloud-integrations-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 3de273b25031d2cce1afaa8ef343d7132936aaf7
-        url: https://github.com/stolostron/multicloud-integrations
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/mtv-integrations-acm-215@sha256:175bb51a66d9a1ee0a53ce04cf786ee82294a7f7bab07ca6721ffbaf6486c2d6
-    name: mtv-integrations-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile
-        revision: 75e53cbc61dce5e45732c920535ae2b20f7487ad
-        url: https://github.com/stolostron/mtv-integrations
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/klusterlet-addon-controller-acm-215@sha256:6e8a96bc44b31d508fcc24634b6c04491c3fbfe2b95bec7aa38c380bcb8a0ce1
-    name: klusterlet-addon-controller-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 7b757b9fe4d22ed7b86ec1571e91e6bac807d848
-        url: https://github.com/stolostron/klusterlet-addon-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/volsync-addon-controller-acm-215@sha256:090304b0c0fdd24bda91692bc89dde0a26e6c285943907319c7699c59b013174
-    name: volsync-addon-controller-acm-215
-    source:
-      git:
-        context: ./
-        revision: 76b7215a1f9abb09839804e0c5f8c8d114d30d35
-        url: https://github.com/stolostron/volsync-addon-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-operators-channel-acm-215@sha256:a4fe00de4d1ddf5f90e334d696ef6d4d6a02deafbdccf9b056254dc22994ae01
-    name: multicluster-operators-channel-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 7e85d11ef83a9889d1c4de8ec4c49e86c97b3c2c
-        url: https://github.com/stolostron/multicloud-operators-channel
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/siteconfig-acm-215@sha256:cab4e66e641556024fcc83508d3988f4858542780e87e9ff3265475f14303c38
-    name: siteconfig-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: d8887ed19ace72d7a3351e2376919e0ace476870
-        url: https://github.com/stolostron/siteconfig
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-addon-controller-acm-215@sha256:fea5300b1103d50320f86c2352f298283eba9d7b59113b3368bc05fe25ad477f
-    name: governance-policy-addon-controller-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: c19cde622981eba13e5c93fc5bc8de8b6049c09b
-        url: https://github.com/stolostron/governance-policy-addon-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/config-policy-controller-acm-215@sha256:f1acbd24002cecd404584e671b0506fbfea2f0567164004708a51efeb26f6ce8
-    name: config-policy-controller-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 62ef5bb3decf803b04a141cbc311c375a06c4679
-        url: https://github.com/stolostron/config-policy-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/observatorium-operator-acm-215@sha256:577c437f04b24548ed14e9197a724cd35971b5491f9f2058ebea53d411516984
-    name: observatorium-operator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: 256485985f3e2c06a9d3f32fd7461e34b8b48049
-        url: https://github.com/stolostron/observatorium-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multiclusterhub-operator-acm-215@sha256:bfa55fe43aacdca8ffb98fad17de77bfe8ce7f681827f6a7676de02cba159c89
-    name: multiclusterhub-operator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: c77a44cd827959df3178e3e8f67ba3f86ba538f5
-        url: https://github.com/stolostron/multiclusterhub-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-backup-operator-acm-215@sha256:9c5bbae07fab3cd5de4bf71eb8557c95c27614006cbce8397c51466c7b35a0de
-    name: cluster-backup-operator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 146988b4df2f5d3aa99e94f7ce69f12e6974a5ef
-        url: https://github.com/stolostron/cluster-backup-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-indexer-acm-215@sha256:31136167b472a0f074af4c6aae4d2866debe84ddee8e74d2ce2b7f8dacd306fe
-    name: search-indexer-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 12b0412e262d706d6e861ad66ffce9e15c817436
-        url: https://github.com/stolostron/search-indexer
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/rbac-query-proxy-acm-215@sha256:219a6eceb1d1090ebdbb204c44e72ae8ed3f033b11a91b1030834bceca573874
-    name: rbac-query-proxy-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: proxy/Containerfile.operator
-        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
-        url: https://github.com/stolostron/multicluster-observability-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-config-reloader-acm-215@sha256:fc501ab8c98c060cbf6fd59f5c415016a3d7de52a09da03d64caa920c84354ba
-    name: prometheus-config-reloader-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: cmd/prometheus-config-reloader/Containerfile.operator
-        revision: d2e3662782da4761781ed26d659d5a3629ff40df
-        url: https://github.com/stolostron/prometheus-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-acm-215@sha256:7d12d5b01e8d9e20d79f2b9515a203a4687c09352268e1babac4bab04086ba76
-    name: prometheus-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: 31270da2b67e41ee875196da45e5b374696f6c7d
-        url: https://github.com/stolostron/prometheus
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-permission-acm-215@sha256:e4268aa771b161f7bc460970546343d6832a2d8303dd5fad29b2f4a7b0ce87f3
-    name: cluster-permission-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: f1138d1e6f79244b78c8b78a35d37b45a5af612f
-        url: https://github.com/stolostron/cluster-permission
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-propagator-acm-215@sha256:653a79d4088f58a825670228f2b5e00376053143608fdcba66618dc3b5b81371
-    name: governance-policy-propagator-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 5403dc5949ac39ffb008e7adbc338c91e369e5aa
-        url: https://github.com/stolostron/governance-policy-propagator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cert-policy-controller-acm-215@sha256:54bbbc5de722ca414d5b791fee887489a14fe36ba6b16a0168db287d691f4549
-    name: cert-policy-controller-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 9a00cd21bb42e742b66a47ea34d84ee4756cfc45
-        url: https://github.com/stolostron/cert-policy-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-v2-api-acm-215@sha256:65ffee7792cff0e9aeb425c3ed386b34f9a09d6dca6f51edac97b42a2ba0b302
-    name: search-v2-api-acm-215
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 4a1e8420a35f16997821fe6788bc86259b7e8125
-        url: https://github.com/stolostron/search-v2-api
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-observability-addon-acm-215@sha256:117fd2e58927f70c4395fe58b5e025f2e419c42ab711cc22357f7c9e0c9952d8
     name: multicluster-observability-addon-acm-215
     source:
@@ -426,6 +246,38 @@ spec:
         dockerfileUrl: Dockerfile
         revision: 581d690e741f6ef8a084ceaee672813d8f05efc5
         url: https://github.com/stolostron/multicluster-observability-addon
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/must-gather-acm-215@sha256:e9f1b671bb4cf3eddec5d44eb54dd12f5570439b82b63aeb216b196af3097051
+    name: must-gather-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: dfa3e7ab5f9ee1865c63c97ee61c7583afa31369
+        url: https://github.com/stolostron/must-gather
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-config-reloader-acm-215@sha256:fc501ab8c98c060cbf6fd59f5c415016a3d7de52a09da03d64caa920c84354ba
+    name: prometheus-config-reloader-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: cmd/prometheus-config-reloader/Containerfile.operator
+        revision: d2e3662782da4761781ed26d659d5a3629ff40df
+        url: https://github.com/stolostron/prometheus-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-addon-controller-acm-215@sha256:fea5300b1103d50320f86c2352f298283eba9d7b59113b3368bc05fe25ad477f
+    name: governance-policy-addon-controller-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: c19cde622981eba13e5c93fc5bc8de8b6049c09b
+        url: https://github.com/stolostron/governance-policy-addon-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/memcached-exporter-acm-215@sha256:378187d3bcef4f43d05ca4bd02b72b17491d30a8ff3efba383442be4f792c9ad
+    name: memcached-exporter-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: de74e13f6b4f20982ec42d40a85ade4d9f4fc029
+        url: https://github.com/stolostron/memcached_exporter
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-framework-addon-acm-215@sha256:646d99bb6c29431747857c1ded841db70ff749e2e2e624dfae05a20f468c15be
     name: governance-policy-framework-addon-acm-215
     source:
@@ -434,14 +286,77 @@ spec:
         dockerfileUrl: build/Dockerfile.rhtap
         revision: 295effec3ca32958a8f2349ca4a11aa88d33302c
         url: https://github.com/stolostron/governance-policy-framework-addon
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-alertmanager-acm-215@sha256:54cc27d2df25baad25ead4c0059a318db4b23e9347792825195fac46bddf5450
-    name: prometheus-alertmanager-acm-215
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/submariner-addon-acm-215@sha256:604e3fdb13692887483a3ad4a55c6654936d8b3c56c0df830267921281cbd4d1
+    name: submariner-addon-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.konflux
+        revision: c8f6a12b578b5fea89adf233251a3082998bc034
+        url: https://github.com/stolostron/submariner-addon
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/klusterlet-addon-controller-acm-215@sha256:6e8a96bc44b31d508fcc24634b6c04491c3fbfe2b95bec7aa38c380bcb8a0ce1
+    name: klusterlet-addon-controller-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 7b757b9fe4d22ed7b86ec1571e91e6bac807d848
+        url: https://github.com/stolostron/klusterlet-addon-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/insights-metrics-acm-215@sha256:66393ac23bd9b2c4c2f48ab79a2de254994165aba5990ff776632fdaaca76448
+    name: insights-metrics-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 285739e07b642216d63a4db1f2bbb6d075643a91
+        url: https://github.com/stolostron/insights-metrics
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/mtv-integrations-acm-215@sha256:175bb51a66d9a1ee0a53ce04cf786ee82294a7f7bab07ca6721ffbaf6486c2d6
+    name: mtv-integrations-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile
+        revision: 75e53cbc61dce5e45732c920535ae2b20f7487ad
+        url: https://github.com/stolostron/mtv-integrations
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-v2-api-acm-215@sha256:65ffee7792cff0e9aeb425c3ed386b34f9a09d6dca6f51edac97b42a2ba0b302
+    name: search-v2-api-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 4a1e8420a35f16997821fe6788bc86259b7e8125
+        url: https://github.com/stolostron/search-v2-api
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicloud-integrations-acm-215@sha256:fb70193e4549af38ef21defcd6d26691f4a95f223b9eedbd7fbf3ed657d7f1ac
+    name: multicloud-integrations-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 3de273b25031d2cce1afaa8ef343d7132936aaf7
+        url: https://github.com/stolostron/multicloud-integrations
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/config-policy-controller-acm-215@sha256:f1acbd24002cecd404584e671b0506fbfea2f0567164004708a51efeb26f6ce8
+    name: config-policy-controller-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 62ef5bb3decf803b04a141cbc311c375a06c4679
+        url: https://github.com/stolostron/config-policy-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multiclusterhub-operator-acm-215@sha256:8453759bddf40ba37582dc0e8dca2acc5eb6f7e8140063374f4b6ddf51e33481
+    name: multiclusterhub-operator-acm-215
+    source:
+      git:
+        context: ./
+        revision: 0977fd3c15fb8a969ae171b7ea0e7d3acd9f635e
+        url: https://github.com/stolostron/multiclusterhub-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/observatorium-operator-acm-215@sha256:577c437f04b24548ed14e9197a724cd35971b5491f9f2058ebea53d411516984
+    name: observatorium-operator-acm-215
     source:
       git:
         context: ./
         dockerfileUrl: Containerfile.operator
-        revision: ceb81088166d6e9ced2404010b21acec6b30b021
-        url: https://github.com/stolostron/prometheus-alertmanager
+        revision: 256485985f3e2c06a9d3f32fd7461e34b8b48049
+        url: https://github.com/stolostron/observatorium-operator
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-operators-application-acm-215@sha256:4ceafbdd99b1d52f2dca811f23594278f0349471ed550415b6474f0cf14e5805
     name: multicluster-operators-application-acm-215
     source:
@@ -450,20 +365,116 @@ spec:
         dockerfileUrl: build/Dockerfile.rhtap
         revision: b3faa84da03ba764b7952b9ced565d323a117901
         url: https://github.com/stolostron/multicloud-operators-application
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/insights-client-acm-215@sha256:43894bb549f42fd0ae57c87e1b9c78bd39dcbe55f8b7d66c9e31ea98b818ba1b
+    name: insights-client-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 4b6c9f6243293ca82a48bbe42edbb2ed1ed86f46
+        url: https://github.com/stolostron/insights-client
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-backup-operator-acm-215@sha256:9c5bbae07fab3cd5de4bf71eb8557c95c27614006cbce8397c51466c7b35a0de
+    name: cluster-backup-operator-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 146988b4df2f5d3aa99e94f7ce69f12e6974a5ef
+        url: https://github.com/stolostron/cluster-backup-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-observability-operator-acm-215@sha256:417d13acda06fca581eff84d44f74fe514873318aa6bb01c0ca9649588109492
+    name: multicluster-observability-operator-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: operators/multiclusterobservability/Containerfile.operator
+        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
+        url: https://github.com/stolostron/multicluster-observability-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/endpoint-monitoring-operator-acm-215@sha256:6923aad3d30a795afffe46a95e792b7d312ef07aaafe6444498fb479c52f55c3
+    name: endpoint-monitoring-operator-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: operators/endpointmetrics/Containerfile.operator
+        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
+        url: https://github.com/stolostron/multicluster-observability-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/thanos-receive-controller-acm-215@sha256:062cf947903016653a2ffd9fc6c26948f9c97794a1071d4c018441e5466d3f6b
+    name: thanos-receive-controller-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: b0dc18b55f0c314614f3864d33ddbdd54df19e7d
+        url: https://github.com/stolostron/thanos-receive-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-permission-acm-215@sha256:e4268aa771b161f7bc460970546343d6832a2d8303dd5fad29b2f4a7b0ce87f3
+    name: cluster-permission-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: f1138d1e6f79244b78c8b78a35d37b45a5af612f
+        url: https://github.com/stolostron/cluster-permission
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/grafana-dashboard-loader-acm-215@sha256:c529a19603b426d32dbab303d518614c093cd06945c623dd6e6dbad9c521242a
+    name: grafana-dashboard-loader-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: loaders/dashboards/Containerfile.operator
+        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
+        url: https://github.com/stolostron/multicluster-observability-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/rbac-query-proxy-acm-215@sha256:219a6eceb1d1090ebdbb204c44e72ae8ed3f033b11a91b1030834bceca573874
+    name: rbac-query-proxy-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: proxy/Containerfile.operator
+        revision: 961a1024b376df982e99889f3e53593c0c0dbb6d
+        url: https://github.com/stolostron/multicluster-observability-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/siteconfig-acm-215@sha256:cab4e66e641556024fcc83508d3988f4858542780e87e9ff3265475f14303c38
+    name: siteconfig-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: d8887ed19ace72d7a3351e2376919e0ace476870
+        url: https://github.com/stolostron/siteconfig
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/observatorium-acm-215@sha256:ef21aa4423c4c005ecded29cd67e5cbd98758492a1127aa5abd1a99b491f6d28
+    name: observatorium-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: 83410862ab7905f2826004bb5051cc6e3f16a7a4
+        url: https://github.com/stolostron/observatorium
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-state-metrics-acm-215@sha256:1a7561473638c7ed39fe7b5bd8607e29a153c92b36c664cfcb954d5febd5a8df
+    name: kube-state-metrics-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: ad2d65d0af2fe91a6f669cd38d0419515e506a10
+        url: https://github.com/stolostron/kube-state-metrics
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-v2-operator-acm-215@sha256:a5192010a137ea56dddf71894b8a277b1708bb4314c289925dda2c50b9b38d27
+    name: search-v2-operator-acm-215
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 37e412e5091013257c6dee486608053194e6c03a
+        url: https://github.com/stolostron/search-v2-operator
 status:
   conditions:
-  - lastTransitionTime: "2026-12-09T17:19:40Z"
+  - lastTransitionTime: "2026-12-10T21:46:58Z"
     message: Snapshot integration status condition is finished since all testing pipelines
       completed
     reason: Finished
     status: "True"
     type: AppStudioIntegrationStatus
-  - lastTransitionTime: "2026-12-09T17:19:40Z"
+  - lastTransitionTime: "2026-12-10T21:46:58Z"
     message: All Integration Pipeline tests passed
     reason: Passed
     status: "True"
     type: AppStudioTestSucceeded
-  - lastTransitionTime: "2026-12-09T17:19:40Z"
+  - lastTransitionTime: "2026-12-10T21:46:58Z"
     message: The Snapshot was auto-released
     reason: AutoReleased
     status: "True"
