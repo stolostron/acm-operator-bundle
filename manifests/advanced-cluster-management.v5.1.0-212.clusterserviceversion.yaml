@@ -8,7 +8,7 @@ metadata:
     categories: Integration & Delivery
     certified: 'true'
     support: Red Hat
-    createdAt: '2026-12-15T16:09:24Z'
+    createdAt: '2026-12-15T23:03:01Z'
     description: Advanced provisioning and management of OpenShift and Kubernetes clusters
     operatorframework.io/suggested-namespace: open-cluster-management
     operatorframework.io/initialization-resource: '{"apiVersion":"operator.open-cluster-management.io/v1",
@@ -29,9 +29,9 @@ metadata:
     features.operators.openshift.io/token-auth-azure: 'false'
     features.operators.openshift.io/token-auth-gcp: 'false'
     olm.properties: '[{"type": "olm.maxOpenShiftVersion", "value": "5.2"}]'
-    olm.skipRange: '>=5.0.0-0 <5.1.0-211'
+    olm.skipRange: '>=5.0.0-0 <5.1.0-212'
     operators.openshift.io/must-gather-image: registry.redhat.io/rhacm2/acm-must-gather-rhel9@sha256:17e61d4f1f7bff50836ef6bb1af9744acefef8eaa59b7a446bb0c99eafddac52
-  name: advanced-cluster-management.v5.1.0-211
+  name: advanced-cluster-management.v5.1.0-212
   namespace: placeholder
   labels:
     operatorframework.io/arch.amd64: supported
@@ -41,7 +41,7 @@ metadata:
     operatorframework.io/os.linux: supported
 spec:
   displayName: Advanced Cluster Management for Kubernetes
-  version: 5.1.0-211
+  version: 5.1.0-212
   provider:
     name: Red Hat
   maintainers:
@@ -2004,7 +2004,13 @@ spec:
                 - name: OPERAND_IMAGE_CONFIG_POLICY_CONTROLLER
                   value: registry.redhat.io/rhacm2/config-policy-controller-rhel9@sha256:2d98ada7ea61017b1fcbe587c721119ea3f809c35bb1b74f3dc202b9756f6442
                 - name: OPERAND_IMAGE_CONSOLE
-                  value: registry.redhat.io/rhacm2/console-rhel9@sha256:4e0675443c0743e7fc3d1eddfe141b8e14c1d80cffa94c1248d4f2be5b85a7ff
+                  value: registry.redhat.io/rhacm2/console-rhel9@sha256:96a30be18ddf8e8017d5c7f7acb2e2fed85898152ca72796522e2e186f1004df
+                - name: OPERAND_IMAGE_DYNAMIC_SCORING_ADDON
+                  value: registry.redhat.io/rhacm2/dynamic-scoring-addon-rhel9@sha256:d2704ebd865aba83944861d279d5a068b77cd5c22f857a3199a6aa75d573126f
+                - name: OPERAND_IMAGE_DYNAMIC_SCORING_CONTROLLER
+                  value: registry.redhat.io/rhacm2/dynamic-scoring-controller-rhel9@sha256:85c148b8ab12d2fa66415e401875bdaf79f8320e999415603368329007ed5809
+                - name: OPERAND_IMAGE_DYNAMIC_SCORING_SAMPLE_SCORER
+                  value: registry.redhat.io/rhacm2/dynamic-scoring-sample-scorer-rhel9@sha256:33a3beedc856f54e283b3ec1a54570fbe21c06a53a7b06f0757b594c30ea2772
                 - name: OPERAND_IMAGE_ENDPOINT_MONITORING_OPERATOR
                   value: registry.redhat.io/rhacm2/endpoint-monitoring-rhel9-operator@sha256:f9caa8cfdeba4d9030a76f5eaae4e3f74f010ce8f8f84ebe16da612c30aa1215
                 - name: OPERAND_IMAGE_GOVERNANCE_POLICY_ADDON_CONTROLLER
@@ -2031,12 +2037,14 @@ spec:
                   value: registry.redhat.io/rhacm2/memcached-exporter-rhel9@sha256:89ed6cb995e627e8e3872a59832f5a9e69fe5fe36a41e02d249297299643cc55
                 - name: OPERAND_IMAGE_METRICS_COLLECTOR
                   value: registry.redhat.io/rhacm2/metrics-collector-rhel9@sha256:209d77f83eb6a3dc8496b61c941e4720978b4ef0b4768d225c080f5374adfdd5
+                - name: OPERAND_IMAGE_METRICS_INSPECTOR
+                  value: image-registry.openshift-image-registry.svc:5000/open-cluster-management/metrics-inspector-rhel9:latest
                 - name: OPERAND_IMAGE_MTV_INTEGRATIONS
                   value: registry.redhat.io/rhacm2/mtv-integrations-rhel9@sha256:3ef47db53c60e2ca862a6fb084a2dcaaba8e10ca372dbe789787585b2bd25cbb
                 - name: OPERAND_IMAGE_MULTICLOUD_INTEGRATIONS
                   value: registry.redhat.io/rhacm2/multicloud-integrations-rhel9@sha256:4dd4f7b093f9eeb63f1f5b039ebf80cfbcd426dd368e2ef801a0815fd2eaef45
                 - name: OPERAND_IMAGE_MULTICLUSTER_OBSERVABILITY_ADDON
-                  value: registry.redhat.io/rhacm2/acm-multicluster-observability-addon-rhel9@sha256:b23813950819ece0101d34f21deb2554910ce643a86494fdf47f5b46f0cf648a
+                  value: registry.redhat.io/rhacm2/acm-multicluster-observability-addon-rhel9@sha256:c2b28f4113a31715ad6799d231773f33263d9f1b4add52cb5c7570662afd1a4d
                 - name: OPERAND_IMAGE_MULTICLUSTER_OBSERVABILITY_OPERATOR
                   value: registry.redhat.io/rhacm2/multicluster-observability-rhel9-operator@sha256:eee5944c8de4cc63b758b779459f48b2f126612e631116a0f899352870f33115
                 - name: OPERAND_IMAGE_MULTICLUSTER_OPERATORS_APPLICATION
@@ -2072,7 +2080,7 @@ spec:
                 - name: OPERAND_IMAGE_SEARCH_V2_API
                   value: registry.redhat.io/rhacm2/acm-search-v2-api-rhel9@sha256:15c63e7ed645f3b8e3f85d9fc31d136bdb0295737bb509c2c8d9925d1ee7c4e6
                 - name: OPERAND_IMAGE_SEARCH_V2_OPERATOR
-                  value: registry.redhat.io/rhacm2/acm-search-v2-rhel9@sha256:d656f52a45fc7d6b3eabebcd090e290bd95ba5de726e46aa2ca5155ca3c8fc7b
+                  value: registry.redhat.io/rhacm2/acm-search-v2-rhel9@sha256:0ab852f2e84045cc904d480bd326b6b3ca319d0b14f10bf3e974126b676f1791
                 - name: OPERAND_IMAGE_SITECONFIG_OPERATOR
                   value: registry.redhat.io/rhacm2/acm-siteconfig-rhel9@sha256:27f6ea8f09bd66d08c2b33410a047e7da38fcff68094f8e98e33487cb828e5eb
                 - name: OPERAND_IMAGE_SUBMARINER_ADDON
@@ -2092,18 +2100,12 @@ spec:
                 - name: OPERAND_IMAGE_VOLSYNC
                   value: registry.redhat.io/rhacm2/volsync-rhel9@sha256:f370d2d13b80c3e7aa55431a12dc120d1e1aaf2c997317c64a502ff04b45d89a
                 - name: OPERATOR_VERSION
-                  value: 5.1.0-211
+                  value: 5.1.0-212
                 - name: OPERATOR_PACKAGE
                   value: advanced-cluster-management
-                - name: OPERAND_IMAGE_DYNAMIC_SCORING_ADDON
-                  value: registry.redhat.io/rhacm2/dynamic-scoring-addon-rhel9@sha256:76810ac9383d2a909016205b2d5b027e8bd2b1aa681ef898c60f82c0f4d6b8f6
-                - name: OPERAND_IMAGE_DYNAMIC_SCORING_CONTROLLER
-                  value: registry.redhat.io/rhacm2/dynamic-scoring-controller-rhel9@sha256:3764986e983980084b6a0257547f77be354f8613e607f92d3880ef3bdc56ea29
-                - name: OPERAND_IMAGE_DYNAMIC_SCORING_SAMPLE_SCORER
-                  value: registry.redhat.io/rhacm2/dynamic-scoring-sample-scorer-rhel9@sha256:33a3beedc856f54e283b3ec1a54570fbe21c06a53a7b06f0757b594c30ea2772
                 - name: OPERAND_IMAGE_MULTICLUSTERHUB_OPERATOR
-                  value: registry.redhat.io/rhacm2/multiclusterhub-rhel9@sha256:be5381291369ee227be84541ccf6b485c5af99445b73a96088ba06b36ce571a3
-                image: registry.redhat.io/rhacm2/multiclusterhub-rhel9@sha256:be5381291369ee227be84541ccf6b485c5af99445b73a96088ba06b36ce571a3
+                  value: registry.redhat.io/rhacm2/multiclusterhub-rhel9@sha256:90c22b93d392f8b08a85a998603575ccfedac325ff1cc9e4904fe92eb8801130
+                image: registry.redhat.io/rhacm2/multiclusterhub-rhel9@sha256:90c22b93d392f8b08a85a998603575ccfedac325ff1cc9e4904fe92eb8801130
                 livenessProbe:
                   httpGet:
                     path: /healthz
@@ -2158,11 +2160,11 @@ spec:
   - name: config_policy_controller
     image: registry.redhat.io/rhacm2/config-policy-controller-rhel9@sha256:2d98ada7ea61017b1fcbe587c721119ea3f809c35bb1b74f3dc202b9756f6442
   - name: console
-    image: registry.redhat.io/rhacm2/console-rhel9@sha256:4e0675443c0743e7fc3d1eddfe141b8e14c1d80cffa94c1248d4f2be5b85a7ff
+    image: registry.redhat.io/rhacm2/console-rhel9@sha256:96a30be18ddf8e8017d5c7f7acb2e2fed85898152ca72796522e2e186f1004df
   - name: dynamic_scoring_addon
-    image: registry.redhat.io/rhacm2/dynamic-scoring-addon-rhel9@sha256:76810ac9383d2a909016205b2d5b027e8bd2b1aa681ef898c60f82c0f4d6b8f6
+    image: registry.redhat.io/rhacm2/dynamic-scoring-addon-rhel9@sha256:d2704ebd865aba83944861d279d5a068b77cd5c22f857a3199a6aa75d573126f
   - name: dynamic_scoring_controller
-    image: registry.redhat.io/rhacm2/dynamic-scoring-controller-rhel9@sha256:3764986e983980084b6a0257547f77be354f8613e607f92d3880ef3bdc56ea29
+    image: registry.redhat.io/rhacm2/dynamic-scoring-controller-rhel9@sha256:85c148b8ab12d2fa66415e401875bdaf79f8320e999415603368329007ed5809
   - name: dynamic_scoring_sample_scorer
     image: registry.redhat.io/rhacm2/dynamic-scoring-sample-scorer-rhel9@sha256:33a3beedc856f54e283b3ec1a54570fbe21c06a53a7b06f0757b594c30ea2772
   - name: endpoint_monitoring_operator
@@ -2196,7 +2198,7 @@ spec:
   - name: multicloud_integrations
     image: registry.redhat.io/rhacm2/multicloud-integrations-rhel9@sha256:4dd4f7b093f9eeb63f1f5b039ebf80cfbcd426dd368e2ef801a0815fd2eaef45
   - name: multicluster_observability_addon
-    image: registry.redhat.io/rhacm2/acm-multicluster-observability-addon-rhel9@sha256:b23813950819ece0101d34f21deb2554910ce643a86494fdf47f5b46f0cf648a
+    image: registry.redhat.io/rhacm2/acm-multicluster-observability-addon-rhel9@sha256:c2b28f4113a31715ad6799d231773f33263d9f1b4add52cb5c7570662afd1a4d
   - name: multicluster_observability_operator
     image: registry.redhat.io/rhacm2/multicluster-observability-rhel9-operator@sha256:eee5944c8de4cc63b758b779459f48b2f126612e631116a0f899352870f33115
   - name: multicluster_operators_application
@@ -2232,7 +2234,7 @@ spec:
   - name: search_v2_api
     image: registry.redhat.io/rhacm2/acm-search-v2-api-rhel9@sha256:15c63e7ed645f3b8e3f85d9fc31d136bdb0295737bb509c2c8d9925d1ee7c4e6
   - name: search_v2_operator
-    image: registry.redhat.io/rhacm2/acm-search-v2-rhel9@sha256:d656f52a45fc7d6b3eabebcd090e290bd95ba5de726e46aa2ca5155ca3c8fc7b
+    image: registry.redhat.io/rhacm2/acm-search-v2-rhel9@sha256:0ab852f2e84045cc904d480bd326b6b3ca319d0b14f10bf3e974126b676f1791
   - name: siteconfig_operator
     image: registry.redhat.io/rhacm2/acm-siteconfig-rhel9@sha256:27f6ea8f09bd66d08c2b33410a047e7da38fcff68094f8e98e33487cb828e5eb
   - name: submariner_addon
