@@ -2,66 +2,158 @@ apiVersion: appstudio.redhat.com/v1alpha1
 kind: Snapshot
 metadata:
   annotations:
-    build.appstudio.openshift.io/repo: https://github.com/stolostron/submariner-addon?rev=9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
-    build.appstudio.redhat.com/commit_sha: 9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
+    build.appstudio.openshift.io/repo: https://github.com/stolostron/mtv-integrations?rev=dfedcac19c4a66013b47cc01ea982d30c7a3306d
+    build.appstudio.redhat.com/commit_sha: dfedcac19c4a66013b47cc01ea982d30c7a3306d
     build.appstudio.redhat.com/target_branch: release-5.0
     pac.test.appstudio.openshift.io/branch: release-5.0
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "157208761315"
+    pac.test.appstudio.openshift.io/check-run-id: "157815066466"
     pac.test.appstudio.openshift.io/controller-info: '{"name":"default","configmap":"pipelines-as-code","secret":"pipelines-as-code-secret",
       "gRepo": "pipelines-as-code"}'
-    pac.test.appstudio.openshift.io/event-type: incoming
-    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-zbxehg
+    pac.test.appstudio.openshift.io/event-type: push
+    pac.test.appstudio.openshift.io/git-auth-secret: pac-gitauth-ikvepf
     pac.test.appstudio.openshift.io/git-provider: github
     pac.test.appstudio.openshift.io/installation-id: "35324288"
-    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/submariner-addon-acm-50-on-push-rd6mw
+    pac.test.appstudio.openshift.io/log-url: https://konflux-ui.apps.stone-prd-rh01.pg1f.p1.openshiftapps.com/ns/crt-redhat-acm-tenant/pipelinerun/mtv-integrations-acm-50-on-push-jsmvn
     pac.test.appstudio.openshift.io/max-keep-runs: "3"
     pac.test.appstudio.openshift.io/on-cel-expression: event == "push" && target_branch
       == "release-5.0"
-    pac.test.appstudio.openshift.io/original-prname: submariner-addon-acm-50-on-push
-    pac.test.appstudio.openshift.io/repo-url: https://github.com/stolostron/submariner-addon
-    pac.test.appstudio.openshift.io/repository: submariner-addon-acm-210
+    pac.test.appstudio.openshift.io/original-prname: mtv-integrations-acm-50-on-push
+    pac.test.appstudio.openshift.io/pull-request: "495"
+    pac.test.appstudio.openshift.io/repo-url: https://github.com/stolostron/mtv-integrations
+    pac.test.appstudio.openshift.io/repository: mtv-integrations-acm-215
     pac.test.appstudio.openshift.io/scm-reporting-plr-started: "true"
-    pac.test.appstudio.openshift.io/sender: incoming
-    pac.test.appstudio.openshift.io/sha: 9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
-    pac.test.appstudio.openshift.io/sha-title: Add aggregate clusterrole to operator
-      manifestwork
-    pac.test.appstudio.openshift.io/sha-url: https://github.com/stolostron/submariner-addon/commit/9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
-    pac.test.appstudio.openshift.io/source-branch: release-5.0
-    pac.test.appstudio.openshift.io/source-repo-url: ""
+    pac.test.appstudio.openshift.io/sender: openshift-merge-bot[bot]
+    pac.test.appstudio.openshift.io/sha: dfedcac19c4a66013b47cc01ea982d30c7a3306d
+    pac.test.appstudio.openshift.io/sha-title: |-
+      [release-5.0] ACM-53397: Keep Forklift provider connected after MSA token rotation (#495)
+
+      * ACM-53397: Re-sync MTV provider secret on MSA token rotation
+
+      Watch ManagedServiceAccount token Secrets, requeue managed clusters
+      periodically, and annotate the Forklift Provider when the hub secret token
+      changes so credentials stay connected after rotation.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Retry provider nudge on Update conflict
+
+      Re-fetch and patch the Forklift Provider when concurrent writes cause
+      conflicts so a successful secret sync is not orphaned without the nudge.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Address PR review and fix provider create regression
+
+      Create the Forklift Provider before returning when the MSA token secret
+      is still pending (e2e cleanup BeforeEach). Track synced vs nudged MSA
+      resourceVersion on the hub provider secret so failed Provider patches
+      retry without another rotation. Use merge-patch for Provider nudges,
+      30m periodic resync, and stronger unit tests.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Align Sonar/CodeRabbit review feedback
+
+      Gate Forklift Provider on MSA token readiness; seed MSA token in cleanup e2e.
+      Nudge Provider via spec.settings plus annotation for Forklift predicate.
+      Remove dead test RV assignment; strengthen rotation and pending-token tests.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Fix golangci-lint in test/utils/msaa.go
+
+      Break long Update line and drop redundant ObjectMeta.Labels assignment.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Address Sonar review and CodeRabbit test hygiene
+
+      Patch only the token-sync Provider setting key, skip nudge completion when
+      the Provider is absent, and stop overwriting existing MSA token secrets in e2e
+      helpers. Add assertion messages and a missing-Provider nudge unit test.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Set MSA lastRefreshTimestamp in e2e token seed
+
+      ManagedServiceAccount status.tokenSecretRef requires lastRefreshTimestamp
+      on current MSAA CRDs; include it when patching TokenSecretRef in e2e.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Reseed MSA token when cleanup e2e re-enables management
+
+      The no-addon suite deletes the MSA on label removal, so Provider creation
+      after the label returns needs another token seed. Also add assertion messages,
+      Eventually intervals, and wrapped helper errors from the latest review.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Add the remaining pending-token assertion message
+
+      CodeRabbit's test-quality check still flagged the MSA Get in
+      TestReconcile_SkipsProviderWhenMSATokenSecretPending.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Ignore AlreadyExists when seeding the cleanup e2e secret
+
+      The controller creates the hub provider secret as soon as the MSA token is
+      seeded, so a Get-then-Create in BeforeEach races and fails the next spec.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      * ACM-53397: Address Sonar review on release-5.0 backport
+
+      Treat a missing or stale synced MSA token RV annotation as secret drift
+      so legacy hub provider secrets get nudge bookkeeping. Assert IsNotFound
+      in the pending-token Provider absence test.
+
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+      ---------
+
+      Co-authored-by: yiraeChristineKim <yikim@redhat.com>
+      Co-authored-by: Grok Build <cursoragent@cursor.com>
+    pac.test.appstudio.openshift.io/sha-url: https://github.com/stolostron/mtv-integrations/commit/dfedcac19c4a66013b47cc01ea982d30c7a3306d
+    pac.test.appstudio.openshift.io/source-branch: refs/heads/release-5.0
+    pac.test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/mtv-integrations
     pac.test.appstudio.openshift.io/state: completed
     pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: submariner-addon
-    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-130957d9dd776718cf2bf31e92594806-e4eedfffacd81007-01"}'
-    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-21T23:49:40Z"}'
-    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-acm-50-release-acm-50-20261221-233639-000":{"lastUpdateTime":"2026-12-21T23:50:24.634102207Z"}}}'
+    pac.test.appstudio.openshift.io/url-repository: mtv-integrations
+    tekton.dev/pipelinerunSpanContext: '{"traceparent":"00-7041def9429185d99708912602af62c7-98f243d62ff8a117-01"}'
+    test.appstudio.openshift.io/added-to-global-candidate-list: '{"result":true,"reason":"Success","lastupdatedtime":"2026-12-22T16:23:29Z"}'
+    test.appstudio.openshift.io/git-reporter-status: '{"scenarios":{"enterprise-contract-acm-50-release-acm-50-20261222-161408-000":{"lastUpdateTime":"2026-12-22T16:24:17.397549208Z"}}}'
     test.appstudio.openshift.io/integration-workflow: push
-    test.appstudio.openshift.io/pipelinerunstarttime: "1797896199000"
-    test.appstudio.openshift.io/result-chains-git-commit: 9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
-    test.appstudio.openshift.io/result-chains-git-url: https://github.com/stolostron/submariner-addon
-    test.appstudio.openshift.io/result-image-digest: sha256:db580aa27efaca1b0249592f5becf1f0ce129ceab2a4ad29d92d9f56403f8984
-    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/submariner-addon-acm-50:9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
-    test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/submariner-addon
-    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-acm-50","status":"BuildPLRInProgress","lastUpdateTime":"2026-12-21T23:50:24.634102207Z","details":"Integration
-      test passed with warnings","startTime":"2026-12-21T23:49:41.112835247Z","completionTime":"2026-12-21T23:50:24.634102207Z","testPipelineRunName":"enterprise-contract-acm-50-md4dv"}]'
-  creationTimestamp: "2026-12-21T23:49:41Z"
+    test.appstudio.openshift.io/pipelinerunstarttime: "1797956048000"
+    test.appstudio.openshift.io/pr-status: merged
+    test.appstudio.openshift.io/result-chains-git-commit: dfedcac19c4a66013b47cc01ea982d30c7a3306d
+    test.appstudio.openshift.io/result-chains-git-url: https://github.com/stolostron/mtv-integrations
+    test.appstudio.openshift.io/result-image-digest: sha256:e7c1050884cb24afbc085a11b1ab2d485a4ce2261f3e4aa0223110ac91f70cd6
+    test.appstudio.openshift.io/result-image-url: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/mtv-integrations-acm-50:dfedcac19c4a66013b47cc01ea982d30c7a3306d
+    test.appstudio.openshift.io/source-repo-url: https://github.com/stolostron/mtv-integrations
+    test.appstudio.openshift.io/status: '[{"scenario":"enterprise-contract-acm-50","status":"BuildPLRInProgress","lastUpdateTime":"2026-12-22T16:24:17.397549208Z","details":"Integration
+      test passed with warnings","startTime":"2026-12-22T16:23:29.480072509Z","completionTime":"2026-12-22T16:24:17.397549208Z","testPipelineRunName":"enterprise-contract-acm-50-gmngx"}]'
+  creationTimestamp: "2026-12-22T16:23:29Z"
   generation: 1
   labels:
     appstudio.openshift.io/application: release-acm-50
-    appstudio.openshift.io/build-pipelinerun: submariner-addon-acm-50-on-push-rd6mw
-    appstudio.openshift.io/component: submariner-addon-acm-50
+    appstudio.openshift.io/build-pipelinerun: mtv-integrations-acm-50-on-push-jsmvn
+    appstudio.openshift.io/component: mtv-integrations-acm-50
     pac.test.appstudio.openshift.io/cancel-in-progress: "false"
-    pac.test.appstudio.openshift.io/check-run-id: "157208761315"
-    pac.test.appstudio.openshift.io/event-type: incoming
-    pac.test.appstudio.openshift.io/original-prname: submariner-addon-acm-50-on-push
-    pac.test.appstudio.openshift.io/repository: submariner-addon-acm-210
-    pac.test.appstudio.openshift.io/sha: 9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
+    pac.test.appstudio.openshift.io/check-run-id: "157815066466"
+    pac.test.appstudio.openshift.io/event-type: push
+    pac.test.appstudio.openshift.io/original-prname: mtv-integrations-acm-50-on-push
+    pac.test.appstudio.openshift.io/pull-request: "495"
+    pac.test.appstudio.openshift.io/repository: mtv-integrations-acm-215
+    pac.test.appstudio.openshift.io/sha: dfedcac19c4a66013b47cc01ea982d30c7a3306d
     pac.test.appstudio.openshift.io/state: completed
     pac.test.appstudio.openshift.io/url-org: stolostron
-    pac.test.appstudio.openshift.io/url-repository: submariner-addon
-    test.appstudio.openshift.io/pipelinerunfinishtime: "1797896974"
+    pac.test.appstudio.openshift.io/url-repository: mtv-integrations
+    test.appstudio.openshift.io/pipelinerunfinishtime: "1797956601"
     test.appstudio.openshift.io/type: component
-  name: release-acm-50-20261221-233639-000
+  name: release-acm-50-20261222-161408-000
   namespace: crt-redhat-acm-tenant
   ownerReferences:
   - apiVersion: appstudio.redhat.com/v1alpha1
@@ -70,164 +162,12 @@ metadata:
     kind: Application
     name: release-acm-50
     uid: 95420e61-ff03-40c3-a8b9-47011873be13
-  resourceVersion: "12968406096"
-  uid: bf40a67a-cbe9-48de-9121-09d46be9e105
+  resourceVersion: "12983137685"
+  uid: 60046355-cfc4-4ca8-bc8c-dd45bc232d16
 spec:
   application: release-acm-50
   artifacts: {}
   components:
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-addon-controller-acm-50@sha256:ff5157553d973910471e49490ef8bc01dba22ff472478af1e33ac0a1bfc8f38b
-    name: governance-policy-addon-controller-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 9f11d915b72cbeb8d4df20c4006d1f72c2288b8a
-        url: https://github.com/stolostron/governance-policy-addon-controller
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-state-metrics-acm-50@sha256:d7f3b84b84ae50eb5538da45a42025e916741e21c48515bef6874c5e271bd4ba
-    name: kube-state-metrics-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: 62f2ceb06036627369052fccc368260c172c6526
-        url: https://github.com/stolostron/kube-state-metrics
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicloud-integrations-acm-50@sha256:342d5c6dca8e8b41653646fe8c0df1e6af3f03e82294687cea1e5872f9ea52e5
-    name: multicloud-integrations-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: d0732cbf93742b3cb7edf891d86827bb00ea1146
-        url: https://github.com/stolostron/multicloud-integrations
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-observability-addon-acm-50@sha256:98e113a58b1851a013232ce8997f8fec8f49bb2d2ad18b79f2eb199e71708c11
-    name: multicluster-observability-addon-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile
-        revision: d5abb8557f6d2db8dcb7d34722817b02dfbd0c11
-        url: https://github.com/stolostron/multicluster-observability-addon
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multiclusterhub-operator-acm-50@sha256:a49ee79bb1ee6e72b38a8417085febdb8d2692d23fdc737938b3b3aa093e809c
-    name: multiclusterhub-operator-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: f361c5390799a235222a1aab2ff2637e5735f7e4
-        url: https://github.com/stolostron/multiclusterhub-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-collector-acm-50@sha256:916b9531599ed24493b80515adc13a6be4077b9ac980f5335b87ccf9b368aa1a
-    name: search-collector-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 8e8d7320e52219043615649f5f6ca14e6c3e05c7
-        url: https://github.com/stolostron/search-collector
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-indexer-acm-50@sha256:c60001c98e15cfb46a2d872872e57fb5946ea2944fc33c54d4d034c1e7c685d5
-    name: search-indexer-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: c880c770c66eeeff803ba02f0072854027c22895
-        url: https://github.com/stolostron/search-indexer
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-v2-operator-acm-50@sha256:12ef8024040d2ecd9a86da341f1d5ad89ab504bda2fc382bef7c05c18b372568
-    name: search-v2-operator-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 09e4e1e047fe5bf21efd57eff61c72e1c33d82b1
-        url: https://github.com/stolostron/search-v2-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/acm-cli-acm-50@sha256:8240fd7ce1903c29084f131ad8d83ee17a9df986c6e65c4f41bfec12b0de6b30
-    name: acm-cli-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile.rhtap
-        revision: 32f538de588d8d593267a1bb5d992a71586675bf
-        url: https://github.com/stolostron/acm-cli
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-propagator-acm-50@sha256:03f1d6c030b096bfc6719096a5ff0790f171c62fb707f86881dc1e20678a7665
-    name: governance-policy-propagator-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 0c086bcea0282b098ccf1b7d9e13be659d5819d1
-        url: https://github.com/stolostron/governance-policy-propagator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/grafana-acm-50@sha256:914cd8ea51e2fea2c31912e57104f7a8dbe95674165d4d20fe1737c3237acaba
-    name: grafana-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: c030e660234b401bdbd0b4550d097c4ef5cac626
-        url: https://github.com/stolostron/grafana
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-observability-operator-acm-50@sha256:53b14bc56fcaec3653ef04c5575e829e33b1fe4969c69db614003e821c5029e6
-    name: multicluster-observability-operator-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: operators/multiclusterobservability/Containerfile.operator
-        revision: 791c506a571fbc922433e05ddc48d76ab2de816a
-        url: https://github.com/stolostron/multicluster-observability-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/must-gather-acm-50@sha256:5f5ea83ad05aac73c2d0cb20f6e4c4c1f0723b8fb1d84163f07c3a41c5e82e50
-    name: must-gather-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: eca45728ae57caa03bef4e1760fb9f923ca5b982
-        url: https://github.com/stolostron/must-gather
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-rbac-proxy-acm-50@sha256:2a3fce254c9f316b9dcebf8ad85c3e96b8682323d74851f4a7468488c77973af
-    name: kube-rbac-proxy-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: 6dcd11ba32fd5a78808c631943a2d71cfd1b45b1
-        url: https://github.com/stolostron/kube-rbac-proxy
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/mtv-integrations-acm-50@sha256:100a93142220746e56e5a84cc2d2c1be0cc0c4c0517a5c549a80fb72f45a19df
-    name: mtv-integrations-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Dockerfile
-        revision: 3475963bbece2a492fecef189c2a148938b8aafb
-        url: https://github.com/stolostron/mtv-integrations
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-operators-channel-acm-50@sha256:401d9297de4bbf55774c0c500b9acec37c07c7169eea3c03fa75a23cf4aa8783
-    name: multicluster-operators-channel-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: build/Dockerfile.rhtap
-        revision: 819e78a89f1dfab33b54971225b1ae42932fd5d5
-        url: https://github.com/stolostron/multicloud-operators-channel
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-acm-50@sha256:14da59289f8b5492fcb67a6c34708b00bafbd0e80d49e5b36f630aef335a34b6
-    name: prometheus-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: Containerfile.operator
-        revision: a1e9b3357c5f6a3942d9a45891ab22a95332bea8
-        url: https://github.com/stolostron/prometheus
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-config-reloader-acm-50@sha256:5ebe63934bf43e9249835068bf3f49cd41665c7e9917b57904311fc42e1d30f2
-    name: prometheus-config-reloader-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: cmd/prometheus-config-reloader/Containerfile.operator
-        revision: 7606cac28cdb00c2e60b7a184881c6fcc6446f7f
-        url: https://github.com/stolostron/prometheus-operator
-  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/rbac-query-proxy-acm-50@sha256:6207f28af594f0962ce4136f3f747297fe9c1c467a2b066664a124924a6dfc00
-    name: rbac-query-proxy-acm-50
-    source:
-      git:
-        context: ./
-        dockerfileUrl: proxy/Containerfile.operator
-        revision: 791c506a571fbc922433e05ddc48d76ab2de816a
-        url: https://github.com/stolostron/multicluster-observability-operator
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/siteconfig-acm-50@sha256:06590a964987e09316e9d18e63fe8244ff906e386bf6cb3343cfc57cb5e778a7
     name: siteconfig-acm-50
     source:
@@ -409,6 +349,7 @@ spec:
     source:
       git:
         context: ./
+        dockerfileUrl: Dockerfile.konflux
         revision: 9a8b3ceeae41c3a8ce6b6abb76d533470faf3060
         url: https://github.com/stolostron/submariner-addon
   - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/cluster-backup-operator-acm-50@sha256:f027e94afc80857901a9832b34d8eef53a0384add2b9822348c163fa65ec1c5d
@@ -443,20 +384,171 @@ spec:
         dockerfileUrl: Dockerfile.rhtap
         revision: 2c78a222429557747f730da0b9988cb04fb0dbff
         url: https://github.com/stolostron/volsync-addon-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-addon-controller-acm-50@sha256:ff5157553d973910471e49490ef8bc01dba22ff472478af1e33ac0a1bfc8f38b
+    name: governance-policy-addon-controller-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 9f11d915b72cbeb8d4df20c4006d1f72c2288b8a
+        url: https://github.com/stolostron/governance-policy-addon-controller
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-state-metrics-acm-50@sha256:d7f3b84b84ae50eb5538da45a42025e916741e21c48515bef6874c5e271bd4ba
+    name: kube-state-metrics-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: 62f2ceb06036627369052fccc368260c172c6526
+        url: https://github.com/stolostron/kube-state-metrics
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicloud-integrations-acm-50@sha256:342d5c6dca8e8b41653646fe8c0df1e6af3f03e82294687cea1e5872f9ea52e5
+    name: multicloud-integrations-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: d0732cbf93742b3cb7edf891d86827bb00ea1146
+        url: https://github.com/stolostron/multicloud-integrations
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-observability-addon-acm-50@sha256:98e113a58b1851a013232ce8997f8fec8f49bb2d2ad18b79f2eb199e71708c11
+    name: multicluster-observability-addon-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile
+        revision: d5abb8557f6d2db8dcb7d34722817b02dfbd0c11
+        url: https://github.com/stolostron/multicluster-observability-addon
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multiclusterhub-operator-acm-50@sha256:a49ee79bb1ee6e72b38a8417085febdb8d2692d23fdc737938b3b3aa093e809c
+    name: multiclusterhub-operator-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: f361c5390799a235222a1aab2ff2637e5735f7e4
+        url: https://github.com/stolostron/multiclusterhub-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-collector-acm-50@sha256:916b9531599ed24493b80515adc13a6be4077b9ac980f5335b87ccf9b368aa1a
+    name: search-collector-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 8e8d7320e52219043615649f5f6ca14e6c3e05c7
+        url: https://github.com/stolostron/search-collector
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-indexer-acm-50@sha256:c60001c98e15cfb46a2d872872e57fb5946ea2944fc33c54d4d034c1e7c685d5
+    name: search-indexer-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: c880c770c66eeeff803ba02f0072854027c22895
+        url: https://github.com/stolostron/search-indexer
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/search-v2-operator-acm-50@sha256:12ef8024040d2ecd9a86da341f1d5ad89ab504bda2fc382bef7c05c18b372568
+    name: search-v2-operator-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 09e4e1e047fe5bf21efd57eff61c72e1c33d82b1
+        url: https://github.com/stolostron/search-v2-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/acm-cli-acm-50@sha256:8240fd7ce1903c29084f131ad8d83ee17a9df986c6e65c4f41bfec12b0de6b30
+    name: acm-cli-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Dockerfile.rhtap
+        revision: 32f538de588d8d593267a1bb5d992a71586675bf
+        url: https://github.com/stolostron/acm-cli
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/governance-policy-propagator-acm-50@sha256:03f1d6c030b096bfc6719096a5ff0790f171c62fb707f86881dc1e20678a7665
+    name: governance-policy-propagator-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 0c086bcea0282b098ccf1b7d9e13be659d5819d1
+        url: https://github.com/stolostron/governance-policy-propagator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/grafana-acm-50@sha256:914cd8ea51e2fea2c31912e57104f7a8dbe95674165d4d20fe1737c3237acaba
+    name: grafana-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: c030e660234b401bdbd0b4550d097c4ef5cac626
+        url: https://github.com/stolostron/grafana
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-observability-operator-acm-50@sha256:53b14bc56fcaec3653ef04c5575e829e33b1fe4969c69db614003e821c5029e6
+    name: multicluster-observability-operator-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: operators/multiclusterobservability/Containerfile.operator
+        revision: 791c506a571fbc922433e05ddc48d76ab2de816a
+        url: https://github.com/stolostron/multicluster-observability-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/must-gather-acm-50@sha256:5f5ea83ad05aac73c2d0cb20f6e4c4c1f0723b8fb1d84163f07c3a41c5e82e50
+    name: must-gather-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: eca45728ae57caa03bef4e1760fb9f923ca5b982
+        url: https://github.com/stolostron/must-gather
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/kube-rbac-proxy-acm-50@sha256:2a3fce254c9f316b9dcebf8ad85c3e96b8682323d74851f4a7468488c77973af
+    name: kube-rbac-proxy-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: 6dcd11ba32fd5a78808c631943a2d71cfd1b45b1
+        url: https://github.com/stolostron/kube-rbac-proxy
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/mtv-integrations-acm-50@sha256:e7c1050884cb24afbc085a11b1ab2d485a4ce2261f3e4aa0223110ac91f70cd6
+    name: mtv-integrations-acm-50
+    source:
+      git:
+        context: ./
+        revision: dfedcac19c4a66013b47cc01ea982d30c7a3306d
+        url: https://github.com/stolostron/mtv-integrations
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/multicluster-operators-channel-acm-50@sha256:401d9297de4bbf55774c0c500b9acec37c07c7169eea3c03fa75a23cf4aa8783
+    name: multicluster-operators-channel-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: build/Dockerfile.rhtap
+        revision: 819e78a89f1dfab33b54971225b1ae42932fd5d5
+        url: https://github.com/stolostron/multicloud-operators-channel
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-acm-50@sha256:14da59289f8b5492fcb67a6c34708b00bafbd0e80d49e5b36f630aef335a34b6
+    name: prometheus-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: Containerfile.operator
+        revision: a1e9b3357c5f6a3942d9a45891ab22a95332bea8
+        url: https://github.com/stolostron/prometheus
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/prometheus-config-reloader-acm-50@sha256:5ebe63934bf43e9249835068bf3f49cd41665c7e9917b57904311fc42e1d30f2
+    name: prometheus-config-reloader-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: cmd/prometheus-config-reloader/Containerfile.operator
+        revision: 7606cac28cdb00c2e60b7a184881c6fcc6446f7f
+        url: https://github.com/stolostron/prometheus-operator
+  - containerImage: quay.io/redhat-user-workloads/crt-redhat-acm-tenant/rbac-query-proxy-acm-50@sha256:6207f28af594f0962ce4136f3f747297fe9c1c467a2b066664a124924a6dfc00
+    name: rbac-query-proxy-acm-50
+    source:
+      git:
+        context: ./
+        dockerfileUrl: proxy/Containerfile.operator
+        revision: 791c506a571fbc922433e05ddc48d76ab2de816a
+        url: https://github.com/stolostron/multicluster-observability-operator
 status:
   conditions:
-  - lastTransitionTime: "2026-12-21T23:50:24Z"
+  - lastTransitionTime: "2026-12-22T16:24:17Z"
     message: Snapshot integration status condition is finished since all testing pipelines
       completed
     reason: Finished
     status: "True"
     type: AppStudioIntegrationStatus
-  - lastTransitionTime: "2026-12-21T23:50:24Z"
+  - lastTransitionTime: "2026-12-22T16:24:17Z"
     message: All Integration Pipeline tests passed
     reason: Passed
     status: "True"
     type: AppStudioTestSucceeded
-  - lastTransitionTime: "2026-12-21T23:50:24Z"
+  - lastTransitionTime: "2026-12-22T16:24:17Z"
     message: The Snapshot was auto-released
     reason: AutoReleased
     status: "True"
